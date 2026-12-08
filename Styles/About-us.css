@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #25243a;
+}
+
+/* Navigation */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #6546d7;
+  text-decoration: none;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #555;
+  font-size: 15px;
+}
+
+.navbar nav a:hover,
+.navbar nav .active {
+  color: #6546d7;
+}
+
+/* About Hero */
+
+.about-hero {
+  text-align: center;
+  padding: 65px 20px 75px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.small-heading {
+  color: #7657e8;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.small-heading:hover {
+  text-decoration: underline;
+}
+
+.about-hero h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.about-hero h1 span {
+  color: #7657e8;
+}
+
+.hero-description {
+  max-width: 620px;
+  margin: auto;
+  line-height: 1.8;
+  color: #666;
+  font-size: 16px;
+}
+
+.about-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 25px;
+  background-color: #7657e8;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  transition: 0.3s;
+}
+
+.about-button:hover {
+  background-color: #5435c4;
+  transform: translateY(-3px);
+}
+
+/* Mission */
+
+.mission-section {
+  background-color: #f7f5ff;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.mission-text {
+  max-width: 700px;
+  margin: auto;
+}
+
+.mission-text h2,
+.why-section h2,
+.about-cta h2 {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.mission-text p:last-child {
+  color: #666;
+  line-height: 1.8;
+}
+
+/* Why Taskfilter */
+
+.why-section {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.why-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.why-card {
+  padding: 30px 22px;
+  border: 1px solid #eee9ff;
+  border-radius: 12px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(90, 65, 180, 0.1);
+}
+
+.why-card h3 {
+  margin-bottom: 12px;
+  color: #6546d7;
+}
+
+.why-card p {
+  color: #666;
+  line-height: 1.7;
+}
+
+/* Call to Action */
+
+.about-cta {
+  text-align: center;
+  background-color: #f7f5ff;
+  padding: 60px 20px;
+}
+
+.about-cta p {
+  color: #666;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .navbar nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .about-hero h1 {
+    font-size: 34px;
+  }
+
+  .why-container {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-text h2,
+  .why-section h2,
+  .about-cta h2 {
+    font-size: 26px;
+  }
+}

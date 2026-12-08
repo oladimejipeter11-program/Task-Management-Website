@@ -1,0 +1,115 @@
+.header-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-filter-logo img {
+  width: 100%;
+  height: 150px;
+  max-width: 150px;
+  object-fit: contain;
+  margin-left: 10px;
+}
+
+.permission {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  width: 100%;
+  max-width: 350px;
+  border: 0px solid rgb(217, 215, 215);
+  border-radius: 30px;
+  background-color: rgb(239, 239, 239);
+  box-shadow: 1px 4px 6px rgba(65, 63, 63, 0.1);
+}
+.permission a {
+  font-weight: 400;
+  font-size: 15px;
+  padding: 4px;
+  border-radius: 25px;
+  color: rgb(71, 74, 113);
+  text-decoration: none;
+  margin: 10px;
+}
+
+.permission a:hover {
+  border: 0px solid ghostwhite;
+  color: black;
+  background-color: transparent;
+}
+
+.login-section button {
+  background-color: transparent;
+  color: black;
+  font-weight: 500;
+  font-size: 15px;
+  border: none;
+  height: 30px;
+  width: 100px;
+  cursor: pointer;
+  border-radius: 60px;
+  margin-left: 10px;
+  margin-right: 30px;
+  box-shadow: 1px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.startup-container {
+  min-height: 20vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.startup-text {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+}
+.startup-text h1 {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: 40px;
+  color: rgb(88, 87, 87);
+}
+.extended-content {
+  font-family: "Times New Roman", Times, serif;
+  color: black;
+  font-weight: 200;
+}
+.startup-text p {
+  font-weight: 200;
+  font-size: 15px;
+  text-align: center;
+  font-family: "Times New Roman", Times, serif;
+  color: rgb(53, 50, 50);
+}
+.sign-up-button {
+  margin-left: 80px;
+}
+
+.get-started-button,
+.learn-more-button {
+  height: 40px;
+  width: 100%;
+  max-width: 150px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  border: 0px solid gray;
+  border-radius: 10px;
+  background-color: rgb(3, 3, 82);
+  color: white;
+  box-shadow: 1px 4px 6px rgba(0, 0, 0, 0.2);
+  margin: 10px;
+  cursor: pointer;
+}
+
+.learn-more-button {
+  background-color: rgb(250, 247, 247);
+  color: rgb(3, 3, 82);
+  border: 1px solid rgb(66, 66, 247);
+}

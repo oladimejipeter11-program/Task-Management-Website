@@ -1,0 +1,96 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.features-section {
+  padding: 40px 8%;
+  background: #f7f6ff;
+}
+
+.first-heading {
+  text-decoration: none;
+}
+
+.features-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 50px;
+}
+
+.features-heading span {
+  color: #6941e8;
+}
+
+.features-heading h2 {
+  font-size: 38px;
+  color: #24213a;
+}
+
+.features-heading p {
+  color: #66627a;
+  line-height: 1.7;
+}
+
+.features-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.feature-card {
+  background: white;
+  padding: 28px;
+  border-radius: 15px;
+  border: 1px solid #e9e5f5;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(60, 40, 120, 0.12);
+}
+
+.feature-card summary {
+  list-style: none;
+}
+
+.feature-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.feature-card h3 {
+  color: #29243d;
+  font-size: 21px;
+}
+
+.feature-card p {
+  color: #777187;
+  line-height: 1.6;
+}
+
+.feature-card summary span {
+  color: #6941e8;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.feature-card[open] {
+  border-color: #6941e8;
+}
+
+.feature-card[open] summary span {
+  color: #30245d;
+}
+
+@media (max-width: 650px) {
+  .features-container {
+    grid-template-columns: 1fr;
+  }
+
+  .features-heading h2 {
+    font-size: 29px;
+  }
+}
