@@ -3,6 +3,6 @@ body {
   background-image: url(../background-image.png);
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
+  background-repeat: repeat;
   min-height: 100vh;
 }

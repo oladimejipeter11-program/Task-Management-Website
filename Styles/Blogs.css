@@ -120,7 +120,7 @@ body {
 }
 
 .blog-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-20px);
   box-shadow: 0 8px 25px rgba(90, 65, 180, 0.1);
 }
 

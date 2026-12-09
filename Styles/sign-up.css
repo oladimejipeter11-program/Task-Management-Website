@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #faf9ff;
+  color: #25243a;
+}
+
+/* Navbar */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+}
+
+.logo img {
+  height: 80px;
+}
+
+.back-home {
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+}
+
+/* Signup Container */
+
+.signup-container {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.signup-box {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px;
+  background: white;
+  border: 1px solid #eee9ff;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(80, 60, 150, 0.08);
+}
+
+/* Heading */
+
+.signup-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.signup-heading h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.signup-heading p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Input Fields */
+
+.input-group {
+  margin-bottom: 19px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.input-group input:focus {
+  border-color: #7657e8;
+  box-shadow: 0 0 0 3px rgba(118, 87, 232, 0.1);
+}
+
+/* Terms */
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 20px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.terms input {
+  accent-color: #7657e8;
+}
+
+/* Signup Button */
+
+.signup-button {
+  width: 100%;
+  padding: 15px;
+  background: #7657e8;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.signup-button:hover {
+  background: #5435c4;
+}
+
+/* Login Link */
+
+.login-link {
+  text-align: center;
+  margin-top: 23px;
+  font-size: 14px;
+  color: #777;
+}
+
+.login-link a {
+  color: #7657e8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Footer */
+
+.signup-footer {
+  text-align: center;
+  color: #7657e8;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 500px) {
+  .signup-box {
+    padding: 27px 20px;
+  }
+
+  .signup-heading h1 {
+    font-size: 24px;
+  }
+
+  .navbar {
+    padding: 20px;
+  }
+}

@@ -20,7 +20,7 @@
   justify-content: center;
   height: 30px;
   width: 100%;
-  max-width: 350px;
+  max-width: 250px;
   border: 0px solid rgb(217, 215, 215);
   border-radius: 30px;
   background-color: rgb(239, 239, 239);
@@ -56,7 +56,10 @@
   margin-right: 30px;
   box-shadow: 1px 4px 6px rgba(0, 0, 0, 0.1);
 }
-
+.login-section button:hover {
+  transform: translateY(-3px);
+  transition: 0.2s;
+}
 .startup-container {
   min-height: 20vh;
   display: flex;
@@ -108,8 +111,44 @@
   cursor: pointer;
 }
 
+.get-started-button:hover {
+  transform: translateY(-3px);
+  transition: 0.2s;
+  background-color: #6941e8;
+  color: white;
+  border: none;
+}
+
+.learn-more-button:hover {
+  transform: translateY(-3px);
+  transition: 0.2s;
+  background-color: transparent;
+  color: #6941e8;
+  border: 1px solid #6941e8;
+}
+
 .learn-more-button {
   background-color: rgb(250, 247, 247);
   color: rgb(3, 3, 82);
   border: 1px solid rgb(66, 66, 247);
+}
+
+@media (max-width: 450px) {
+  .header-section {
+    margin-left: -8px;
+  }
+  .login-section button {
+    border: none;
+    background-color: white;
+    box-shadow: none;
+    margin-left: 5px;
+    color: black;
+  }
+  .login-section button:hover {
+    color: #6941e8;
+    text-decoration: underline;
+  }
+  .task-filter-logo img {
+    display: none;
+  }
 }

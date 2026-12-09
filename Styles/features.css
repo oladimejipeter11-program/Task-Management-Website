@@ -20,7 +20,9 @@ html {
 .features-heading span {
   color: #6941e8;
 }
-
+.first-heading-span:hover {
+  text-decoration: underline;
+}
 .features-heading h2 {
   font-size: 38px;
   color: #24213a;
@@ -49,7 +51,7 @@ html {
 }
 
 .feature-card:hover {
-  transform: translateY(-7px);
+  transform: translateY(-15px);
   box-shadow: 0 12px 30px rgba(60, 40, 120, 0.12);
 }
 

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up form</title>
+    <link rel="stylesheet" href="Styles/sign-up.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="taskfilter.html" class="logo"
+        ><img src="Taskfilter images/Taskfilter Logo.png" alt=""
+      /></a>
+      <a href="taskfilter.html" class="back-home">Back to Home</a>
+    </header>
+
+    <main class="signup-container">
+      <div class="signup-box">
+        <div class="signup-heading">
+          <h1>Create Your Account</h1>
+          <p>Join Taskfilter and start organizing your work smarter.</p>
+        </div>
+
+        <form class="signup-form">
+          <div class="input-group">
+            <label for="fullname">Full Name</label>
+            <input
+              type="text"
+              id="fullname"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email address"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a password"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input
+              type="password"
+              id="confirm-password"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+
+          <div class="terms">
+            <input type="checkbox" id="terms" required />
+            <label for="terms"> I agree to the Terms and Conditions </label>
+          </div>
+
+          <button type="submit" class="signup-button">Create Account</button>
+        </form>
+
+        <div class="login-link">
+          <p>
+            Already have an account?
+            <a href="login.html">Login</a>
+          </p>
+        </div>
+
+        <p class="signup-footer">Organize. Collaborate. Achieve.</p>
+      </div>
+    </main>
+  </body>
+</html>
