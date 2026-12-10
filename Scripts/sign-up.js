@@ -4,17 +4,33 @@ const inputName = document.querySelector("#fullname");
 const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
 const confirmPassword = document.querySelector("#confirm-password");
-const conditions = document.querySelector("#terms");
+const termsCheckbox = document.getElementById("terms");
 
 const submitButton = document.querySelector(".signup-button");
+
+passwordInput.addEventListener("input", () => {
+  const passwordValue = passwordInput.value;
+
+  const hasLetter = /[A-Za-z]/.test(passwordValue);
+  const hasNumber = /[0-9]/.test(passwordValue);
+  const isLongEnough = passwordValue.length >= 6;
+
+  if (hasLetter && hasNumber && isLongEnough) {
+    confirmPassword.disabled = false;
+    passwordInput.setCustomValidity("");
+  } else {
+    confirmPassword.disabled = true;
+    confirmPassword.value = "";
+  }
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const nameValue = inputName.value.trim();
   const emailValue = emailInput.value.trim();
-  const passwordValue = passwordInput.value.trim();
-  const confirmPasswordValue = confirmPassword.value.trim();
+  const passwordValue = passwordInput.value;
+  const confirmPasswordValue = confirmPassword.value;
 
   if (nameValue === "") {
     inputName.setCustomValidity("please enter your full name");
@@ -61,4 +77,41 @@ form.addEventListener("submit", (event) => {
   } else {
     emailInput.setCustomValidity("");
   }
+
+  if (passwordValue === "") {
+    passwordInput.setCustomValidity("Please input your password");
+    passwordInput.reportValidity();
+    return;
+  } else {
+    passwordInput.setCustomValidity("");
+  }
+
+  if (passwordValue.length < 6) {
+    passwordInput.setCustomValidity("password must be at least 6 characters");
+    passwordInput.reportValidity();
+    return;
+  } else {
+    passwordInput.setCustomValidity("");
+  }
+
+  const hasLetter = /[A-Za-z]/.test(passwordValue);
+  const hasNumber = /[0-9]/.test(passwordValue);
+
+  if (!hasLetter || !hasNumber) {
+    passwordInput.setCustomValidity(
+      "password must have at least 1 letter and 1 number",
+    );
+    passwordInput.reportValidity();
+    return;
+  } else {
+    passwordInput.setCustomValidity("");
+  }
+
+  if (passwordValue !== confirmPasswordValue) {
+    confirmPassword.setCustomValidity("password did not match");
+    confirmPassword.reportValidity();
+    return;
+  }
+
+  confirmPassword.setCustomValidity("");
 });
