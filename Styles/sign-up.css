@@ -70,6 +70,8 @@ body {
 /* Input Fields */
 
 .input-group {
+  position: relative;
+  width: 100%;
   margin-bottom: 19px;
 }
 
@@ -87,6 +89,8 @@ body {
   border-radius: 7px;
   outline: none;
   font-size: 14px;
+  box-sizing: border-box;
+  padding: 15px 45px 15px 15px;
 }
 
 .input-group input:focus {
@@ -165,5 +169,25 @@ body {
 
   .navbar {
     padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 65%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  .toggle-password {
+    display: none;
   }
 }
