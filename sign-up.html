@@ -21,15 +21,18 @@
           <p>Join Taskfilter and start organizing your work smarter.</p>
         </div>
 
-        <form class="signup-form">
+        <form class="signup-form js-signup-form">
           <div class="input-group">
             <label for="fullname">Full Name</label>
             <input
               type="text"
               id="fullname"
-              placeholder="Enter your full name"
+              placeholder="e.g. Bcoder john"
+              pattern="[A-Za-z]+"
+              title="Name should only contain letters, no numbers"
               required
             />
+            <!--<small style="color: #666">Only letters, no numbers</small>-->
           </div>
 
           <div class="input-group">
@@ -37,7 +40,7 @@
             <input
               type="email"
               id="email"
-              placeholder="Enter your email address"
+              placeholder="e.g. Bcoder@gmail.com"
               required
             />
           </div>
@@ -80,5 +83,7 @@
         <p class="signup-footer">Organize. Collaborate. Achieve.</p>
       </div>
     </main>
+
+    <script src="Scripts/sign-up.js"></script>
   </body>
 </html>
