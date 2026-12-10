@@ -20,6 +20,8 @@ form.addEventListener("submit", (event) => {
     inputName.setCustomValidity("please enter your full name");
     inputName.reportValidity("");
     return;
+  } else {
+    inputName.setCustomValidity("");
   }
 
   const namePattern = /^[A-Za-z ]+$/;
@@ -30,8 +32,33 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  if (emailValue === "") {
+    emailInput.setCustomValidity("please input your email");
+    emailInput.reportValidity("");
+    return;
+  } else {
+    emailInput.setCustomValidity("");
+  }
+
   if (!emailInput.checkValidity()) {
+    emailInput.setCustomValidity(
+      "Please enter a valid email e.g. Bcoder@gmail.com",
+    );
     emailInput.reportValidity();
     return;
+  } else {
+    emailInput.setCustomValidity("");
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailPattern.test(emailValue)) {
+    emailInput.setCustomValidity(
+      "Email must contain @ and . like Bcoder@gmail.com",
+    );
+    emailInput.reportValidity();
+    return;
+  } else {
+    emailInput.setCustomValidity("");
   }
 });
