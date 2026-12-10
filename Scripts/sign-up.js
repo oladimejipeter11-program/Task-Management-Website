@@ -24,6 +24,21 @@ passwordInput.addEventListener("input", () => {
   }
 });
 
+confirmPassword.addEventListener("input", () => {
+  const passwordValue = passwordInput.value;
+  const confirmPasswordValue = confirmPassword.value;
+
+  if (passwordValue !== "" && passwordValue === confirmPasswordValue) {
+    termsCheckbox.disabled = false;
+  } else {
+    termsCheckbox.disabled = true;
+  }
+});
+
+termsCheckbox.addEventListener("change", () => {
+  termsCheckbox.setCustomValidity("");
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -114,4 +129,22 @@ form.addEventListener("submit", (event) => {
   }
 
   confirmPassword.setCustomValidity("");
+
+  if (!termsCheckbox.checked) {
+    termsCheckbox.setCustomValidity("Please accept the terms and conditions");
+    termsCheckbox.reportValidity();
+    return;
+  }
+  termsCheckbox.setCustomValidity("");
+
+  const newUser = {
+    name: nameValue,
+    email: emailValue,
+    password: passwordValue,
+  };
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  users.push(newUser);
+  localStorage.setItem("users", JSON.stringify(users));
+  form.reset();
 });
