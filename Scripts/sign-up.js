@@ -4,10 +4,31 @@ const inputName = document.querySelector("#fullname");
 const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
 const confirmPassword = document.querySelector("#confirm-password");
+const togglePassword = document.getElementById("togglePassword");
+const toggleConfirm = document.getElementById("confirmTogglePassword");
 const termsCheckbox = document.getElementById("terms");
 
 const submitButton = document.querySelector(".signup-button");
 
+togglePassword.addEventListener("click", () => {
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    togglePassword.textContent = "🙈";
+  } else {
+    passwordInput.type = "password";
+    togglePassword.textContent = "👁️";
+  }
+});
+
+toggleConfirm.addEventListener("click", () => {
+  if (confirmPassword.type === "password") {
+    confirmPassword.type = "text";
+    toggleConfirm.textContent = "🙈";
+  } else {
+    confirmPassword.type = "password";
+    toggleConfirm.textContent = "👁️";
+  }
+});
 passwordInput.addEventListener("input", () => {
   const passwordValue = passwordInput.value;
 
@@ -146,5 +167,6 @@ form.addEventListener("submit", (event) => {
   let users = JSON.parse(localStorage.getItem("users")) || [];
   users.push(newUser);
   localStorage.setItem("users", JSON.stringify(users));
+  alert("login successfuly");
   form.reset();
 });
