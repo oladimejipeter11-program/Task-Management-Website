@@ -10,6 +10,27 @@ const termsCheckbox = document.getElementById("terms");
 
 const submitButton = document.querySelector(".signup-button");
 
+passwordInput.addEventListener("input", () => {
+  passwordInput.setCustomValidity("");
+  confirmPassword.setCustomValidity("");
+});
+
+confirmPassword.addEventListener("input", () => {
+  confirmPassword.setCustomValidity("");
+});
+
+inputName.addEventListener("input", () => {
+  inputName.setCustomValidity("");
+});
+
+emailInput.addEventListener("input", () => {
+  emailInput.setCustomValidity("");
+});
+
+termsCheckbox.addEventListener("input", () => {
+  termsCheckbox.setCustomValidity("");
+});
+
 togglePassword.addEventListener("click", () => {
   if (passwordInput.type === "password") {
     passwordInput.type = "text";
@@ -48,11 +69,13 @@ passwordInput.addEventListener("input", () => {
 confirmPassword.addEventListener("input", () => {
   const passwordValue = passwordInput.value;
   const confirmPasswordValue = confirmPassword.value;
+  confirmPassword.setCustomValidity("");
 
   if (passwordValue !== "" && passwordValue === confirmPasswordValue) {
     termsCheckbox.disabled = false;
   } else {
     termsCheckbox.disabled = true;
+    termsCheckbox.checked = false;
   }
 });
 
@@ -167,6 +190,7 @@ form.addEventListener("submit", (event) => {
   let users = JSON.parse(localStorage.getItem("users")) || [];
   users.push(newUser);
   localStorage.setItem("users", JSON.stringify(users));
-  alert("login successfuly");
+  alert("Account created successfully! please login.");
+  window.location.href = "login.html";
   form.reset();
 });
