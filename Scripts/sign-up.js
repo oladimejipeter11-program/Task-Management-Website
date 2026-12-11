@@ -181,13 +181,34 @@ form.addEventListener("submit", (event) => {
   }
   termsCheckbox.setCustomValidity("");
 
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  const alreadyExists = users.find(
+    (user) => (user.email || "").toLowerCase() === emailValue.toLowerCase(),
+  );
+
+  if (alreadyExists) {
+    emailInput.setCustomValidity(
+      "This email is already used.please login with this email",
+    );
+    emailInput.reportValidity();
+
+    const goToLogin = confirm(
+      "This email is already use. Do you want to go to login?",
+    );
+    if (goToLogin) {
+      window.location.href = "login.html";
+    }
+    return;
+  }
+  emailInput.setCustomValidity("");
+
   const newUser = {
     name: nameValue,
     email: emailValue,
     password: passwordValue,
   };
 
-  let users = JSON.parse(localStorage.getItem("users")) || [];
   users.push(newUser);
   localStorage.setItem("users", JSON.stringify(users));
   alert("Account created successfully! please login.");
