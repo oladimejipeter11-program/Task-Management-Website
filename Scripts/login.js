@@ -2,6 +2,7 @@ const form = document.querySelector(".login-form");
 const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
 const rememberCheckbox = document.querySelector(".remember");
+const loginToggle = document.getElementById("loginTogglePassword");
 
 emailInput.addEventListener("input", () => {
   emailInput.setCustomValidity("");
@@ -9,6 +10,16 @@ emailInput.addEventListener("input", () => {
 
 passwordInput.addEventListener("input", () => {
   passwordInput.setCustomValidity("");
+});
+
+loginToggle.addEventListener("click", () => {
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    loginToggle.textContent = "🙈";
+  } else {
+    passwordInput.type = "password";
+    loginToggle.textContent = "👁️";
+  }
 });
 
 form.addEventListener("submit", (event) => {
