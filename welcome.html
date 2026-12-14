@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="Styles/welcome.css" />
+  </head>
+  <body>
+    <div class="welcome-container">
+      <div class="welcome-message">
+        <span>W</span>
+        <span>E</span>
+        <span>L</span>
+        <span>C</span>
+        <span>O</span>
+        <span>M</span>
+        <span>E</span>
+      </div>
+      <p class="nameUser">back!</p>
+      <p id="userName"></p>
+    </div>
+  </body>
+
+  <script>
+    const savedUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (savedUser) {
+      document.getElementById("userName").textContent = savedUser.name;
+    }
+    setTimeout(() => {
+      window.location.href = "taskfilter.html";
+    }, 3000);
+  </script>
+</html>

@@ -1,0 +1,88 @@
+body {
+  background-color: #7657e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+.welcome-container {
+  display: block;
+  margin: 0 20px 0 0;
+}
+
+span {
+  position: relative;
+  font-family: "Lato" sans-serif;
+  top: 20px;
+  color: white;
+  display: inline-block;
+  font-size: 2rem;
+  text-shadow:
+    0 1px 0 #b7b7b7,
+    0 2px 0 #b7b7b7,
+    0 3px 0 #b7b7b7,
+    0 4px 0 #b7b7b7,
+    o 5px 0 #b7b7b7,
+    0 6px 0 transparent,
+    0 7px 0 transparent,
+    0 8px 0 transparent,
+    0 9px 0 transparent,
+    0 10px 10px rgba(0, 0, 0.5);
+  animation: bounce 0.4s ease infinite alternate;
+}
+
+.welcome-message span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.welcome-message span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.welcome-message span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.welcome-message span:nth-child(5) {
+  animation-delay: 0.4s;
+}
+.welcome-message span:nth-child(6) {
+  animation-delay: 0.5s;
+}
+.welcome-message span:nth-child(7) {
+  animation-delay: 0.6s;
+}
+.welcome-message span:nth-child(8) {
+  animation-delay: 0.7s;
+}
+.welcome-message span:nth-child(9) {
+  animation-delay: 0.8s;
+}
+
+@keyframes bounce {
+  100% {
+    top: -20px;
+    text-shadow:
+      0 1px 0 #ccc,
+      0 2px 0 #ccc,
+      0 3px 0 #ccc,
+      0 4px 0 #ccc,
+      0 5px 0 #ccc,
+      0 6px 0 #ccc,
+      0 7px 0 #ccc,
+      0 8px 0 #ccc,
+      0 9px 0 #ccc,
+      0 60px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.nameUser {
+  font-size: 18px;
+  display: inline;
+  color: whitesmoke;
+  text-align: center;
+}
+#userName {
+  display: inline-block;
+  margin-left: 8px;
+  color: whitesmoke;
+  text-align: center;
+}

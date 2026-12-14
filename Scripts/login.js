@@ -58,8 +58,8 @@ form.addEventListener("submit", (event) => {
     localStorage.removeItem("rememberedEmail");
   }
 
-  alert(`Welcome Back, ${foundUser.name}!`);
-  window.location.href = "taskfilter.html";
+  localStorage.setItem("loggedInUser", JSON.stringify(foundUser));
+  window.location.href = "welcome.html";
 });
 
 const savedEmail = localStorage.getItem("rememberedEmail");
