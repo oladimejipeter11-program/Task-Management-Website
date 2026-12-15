@@ -211,7 +211,6 @@ form.addEventListener("submit", (event) => {
 
   users.push(newUser);
   localStorage.setItem("users", JSON.stringify(users));
-  alert("Account created successfully! please login.");
   window.location.href = "login.html";
   form.reset();
 });

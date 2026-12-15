@@ -60,6 +60,7 @@ form.addEventListener("submit", (event) => {
 
   localStorage.setItem("loggedInUser", JSON.stringify(foundUser));
   window.location.href = "welcome.html";
+  form.reset();
 });
 
 const savedEmail = localStorage.getItem("rememberedEmail");

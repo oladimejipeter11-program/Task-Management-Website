@@ -9,7 +9,7 @@ const DEFAULT_TASKS = [
     dueDate: "2026-12-10T17:00",
     dueLabel: "Today, 5:00 PM",
     important: false,
-    completed: false
+    completed: false,
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const DEFAULT_TASKS = [
     dueDate: "2026-12-11T19:00",
     dueLabel: "Tomorrow, 7:00 PM",
     important: false,
-    completed: false
+    completed: false,
   },
   {
     id: 3,
@@ -29,7 +29,7 @@ const DEFAULT_TASKS = [
     dueDate: "2026-12-11T09:00",
     dueLabel: "Dec 11, 2026",
     important: true,
-    completed: false
+    completed: false,
   },
   {
     id: 4,
@@ -39,7 +39,7 @@ const DEFAULT_TASKS = [
     dueDate: "2026-12-12T17:00",
     dueLabel: "Dec 12, 2026",
     important: false,
-    completed: false
+    completed: false,
   },
   {
     id: 5,
@@ -49,9 +49,15 @@ const DEFAULT_TASKS = [
     dueDate: "2026-12-10T12:00",
     dueLabel: "Dec 10, 2026",
     important: false,
-    completed: false
-  }
+    completed: false,
+  },
 ];
+
+const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+if (loggedInUser) {
+  document.getElementById("userrName").textContent = loggedInUser.name;
+}
 
 function loadTasksFromStorage() {
   try {
@@ -117,7 +123,7 @@ function formatDueDate(dateTimeStr) {
   return date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
-    year: "numeric"
+    year: "numeric",
   });
 }
 
@@ -138,7 +144,15 @@ function renderDashboardMetrics() {
       if (task.priority === "low") acc.low += 1;
       return acc;
     },
-    { total: 0, completed: 0, pending: 0, important: 0, high: 0, medium: 0, low: 0 }
+    {
+      total: 0,
+      completed: 0,
+      pending: 0,
+      important: 0,
+      high: 0,
+      medium: 0,
+      low: 0,
+    },
   );
 
   statTotalEl.textContent = stats.total;
@@ -146,7 +160,8 @@ function renderDashboardMetrics() {
   statPendingEl.textContent = stats.pending;
   statImportantEl.textContent = stats.important;
 
-  const percentage = stats.total === 0 ? 0 : Math.round((stats.completed / stats.total) * 100);
+  const percentage =
+    stats.total === 0 ? 0 : Math.round((stats.completed / stats.total) * 100);
   const degrees = Math.round((percentage / 100) * 360);
 
   progressPercentEl.textContent = `${percentage}%`;
@@ -189,7 +204,8 @@ function renderRecentTasks() {
 
   recentTaskListEl.innerHTML = visibleTasks
     .map((task) => {
-      const priorityLabel = task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
+      const priorityLabel =
+        task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
       const starSymbol = task.important ? "★" : "☆";
       const starActiveClass = task.important ? "active" : "";
 
@@ -245,16 +261,16 @@ recentTaskListEl.addEventListener("click", (event) => {
   if (event.target.classList.contains("task-checkbox")) {
     commitTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, completed: !task.completed } : task
-      )
+        task.id === taskId ? { ...task, completed: !task.completed } : task,
+      ),
     );
   }
 
   if (event.target.closest(".btn-star")) {
     commitTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, important: !task.important } : task
-      )
+        task.id === taskId ? { ...task, important: !task.important } : task,
+      ),
     );
   }
 });
@@ -295,7 +311,7 @@ taskForm.addEventListener("submit", (event) => {
     dueDate,
     dueLabel: formatDueDate(dueDate),
     important: false,
-    completed: false
+    completed: false,
   };
 
   commitTasks([newTask, ...tasks]);
